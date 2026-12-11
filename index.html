@@ -65,7 +65,12 @@
     .section-head {text-align:center;margin-bottom:58px;}
     .section-kicker {color:#a38379; font-family:'Cormorant Garamond',serif;font-size:23px; letter-spacing:.035em;font-weight:600;margin:0 0 12px; }
     .section-title {font-family:'Noto Serif JP',serif;font-weight:500;font-size:clamp(25px,2.45vw,34px);letter-spacing:.055em;line-height:1.75;margin:0; }
-    .tiny-flower { display:block;font-size:20px;color:#c89e97;line-height:1;margin-top:19px; }
+    .tiny-flower {display:block;position:relative;width:42px;height:12px;margin:19px auto 0;font-size:0;color:transparent;}
+    .tiny-flower:before,.tiny-flower:after,.tiny-flower i{content:'';position:absolute;top:50%;width:6px;height:6px;border:1px solid #c89e97;border-radius:50%;transform:translateY(-50%);background:transparent;}
+    .tiny-flower:before{left:0;}
+    .tiny-flower i{left:50%;transform:translate(-50%,-50%);} 
+    .tiny-flower:after{right:0;}
+    .is-hidden{display:none !important;}
     .intro { background:var(--ivory);padding:132px 0 140px; }
     .intro-grid { display:grid;grid-template-columns:.93fr 1.07fr;gap:100px;align-items:center; }
     .intro-visual {position:relative;min-height:525px;}
@@ -208,6 +213,35 @@
     }
     @media(max-width:400px) {.wrap {width:calc(100% - 36px);} .hero h1 {font-size:29px;} .hero-photo-wrap {width:80%;} .intro-visual {min-height:320px;} .intro-visual .pic1 {height:300px;} .intro-visual .pic2 {height:170px;} .concerns-list {padding:8px 15px;} }
     @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.button{transition:none}}
+
+    /* Added sections: Testimonials + Profile */
+    .voices { background:#fffdfa;padding:132px 0 135px; }
+    .voices-intro {font-size:13px;line-height:2.35;color:#7b736b;text-align:center;margin:-25px auto 42px;max-width:620px;}
+    .voices-empty {max-width:790px;margin:auto;text-align:center;border:1px solid #e5d8cf;background:#faf4f0;padding:51px 30px;border-radius:9px;}
+    .voices-empty .flower {font-size:30px;color:#b9978b;display:block;margin-bottom:15px;}
+    .voices-empty h3 {font-family:'Noto Serif JP',serif;font-weight:500;font-size:20px;margin:0 0 16px;}
+    .voices-empty p {font-size:12px;color:#80766f;line-height:2.2;margin:0;}
+    .profile {background:#f4e9e6;padding:128px 0 140px;}
+    .profile-grid {display:grid;grid-template-columns:.8fr 1.2fr;gap:84px;align-items:center;max-width:960px;margin:auto;}
+    .profile-photo-wrap {position:relative;max-width:335px;margin:auto;width:100%;}
+    .profile-photo-wrap:after {content:'';position:absolute;inset:16px -16px -14px 16px;border:1px solid #d7b9b1;border-radius:49% 49% 6px 6px;z-index:0;}
+    .profile-photo {position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:49% 49% 6px 6px;}
+    .profile-photo-note {font-size:11px;color:#9a827c;text-align:center;margin-top:23px;position:relative;z-index:2;}
+    .profile-copy {padding:6px 0;}
+    .profile-name {font-family:'Noto Serif JP',serif;font-size:32px;font-weight:500;letter-spacing:.09em;margin:19px 0 8px;}
+    .profile-role {font-size:13px;color:#806b64;letter-spacing:.065em;margin:0 0 31px;}
+    .profile-copy p:not(.profile-role) {font-size:13px;line-height:2.4;color:#675e58;margin:0 0 20px;}
+    .profile-sign {font-family:'Cormorant Garamond',serif;color:#a78078;font-size:28px;font-style:italic;margin-top:28px;}
+    @media(max-width:760px){
+      .voices,.profile{padding:88px 0 95px;}
+      .voices-intro{font-size:12px;margin:-13px auto 30px;}
+      .voices-empty{padding:38px 22px;}
+      .voices-empty h3{font-size:18px;}
+      .profile-grid{display:flex;flex-direction:column;gap:34px;}
+      .profile-photo-wrap{max-width:260px;}
+      .profile-name{font-size:27px;margin-top:16px;}
+      .profile-copy p:not(.profile-role){font-size:12.5px;}
+    }
   </style>
 </head>
 <body>
@@ -217,6 +251,8 @@
       <nav class="nav" aria-label="ページ内ナビゲーション">
         <a href="#about">セッションについて</a>
         <a href="#flow">ご利用の流れ</a>
+        <a href="#voices" class="is-hidden" data-optional="voices">お客様の声</a>
+        <a href="#profile">プロフィール</a>
         <a href="#price">料金・詳細</a>
         <a class="nav-cta" href="https://lin.ee/gOsNpil" target="_blank" rel="noopener noreferrer">お問い合わせ ↗</a>
       </nav>
@@ -267,7 +303,7 @@
 
     <section class="concerns" id="worries">
       <div class="wrap">
-        <div class="section-head reveal"><p class="section-kicker">Do you feel this way?</p><h2 class="section-title">こんなお悩み、ありませんか？</h2><span class="tiny-flower" aria-hidden="true">✳</span></div>
+        <div class="section-head reveal"><p class="section-kicker">Do you feel this way?</p><h2 class="section-title">こんなお悩み、ありませんか？</h2><span class="tiny-flower" aria-hidden="true"><i></i></span></div>
         <div class="concerns-list reveal">
           <div class="concern"><span class="check" aria-hidden="true">✓</span><span>食事を見直したいけれど、何から始めればいいかわからない</span></div>
           <div class="concern"><span class="check" aria-hidden="true">✓</span><span>健康に関する情報が多すぎて、自分に合う方法がわからない</span></div>
@@ -295,7 +331,7 @@
 
     <section class="process" id="flow">
       <div class="wrap">
-        <div class="section-head reveal"><p class="section-kicker">How it works</p><h2 class="section-title">セッションは、こんな感じ。</h2><span class="tiny-flower" aria-hidden="true">✳</span></div>
+        <div class="section-head reveal"><p class="section-kicker">How it works</p><h2 class="section-title">セッションは、こんな感じ。</h2><span class="tiny-flower" aria-hidden="true"><i></i></span></div>
         <div class="process-list">
           <article class="step reveal"><div class="step-num">01</div><div class="step-body"><h3>事前カウンセリングシートの記入</h3><p>Googleフォームで、普段の食事や生活、お悩みなどをお聞きします。</p></div><img class="step-photo" src="assets/step-01.jpg" loading="lazy" alt="ノートに書き込む手元と温かいお茶のイメージ"></article>
           <article class="step reveal"><div class="step-num">02</div><div class="step-body"><h3>オンラインセッション</h3><p>Zoomでお話ししながら、現在の食生活や気になっていることを整理していきます。</p></div><img class="step-photo" src="assets/step-02.jpg" loading="lazy" alt="お茶を飲みながらノートに書き留める、オンライン相談のイメージ"></article>
@@ -307,9 +343,36 @@
       </div>
     </section>
 
+
+    <!-- お客様の声は原稿がそろうまで非表示。公開するときは is-hidden を外してください。 -->
+    <section class="voices is-hidden" id="voices" data-ready="false">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="section-kicker">Your voices</p><h2 class="section-title">お客様の声</h2><span class="tiny-flower" aria-hidden="true"><i></i></span></div>
+        <p class="voices-intro reveal">セッションを受けた方の声を、こちらでご紹介していきます。</p>
+        <!-- 体験談の原稿をいただくまでは架空の口コミを表示しません。 -->
+        <div class="voices-empty reveal"><span class="flower" aria-hidden="true">◎</span><h3>お客様の声は、ただいま準備中です。</h3><p>掲載の準備が整い次第、こちらでご紹介します。</p></div>
+      </div>
+    </section>
+
+    <section class="profile" id="profile">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="section-kicker">About me</p><h2 class="section-title">プロフィール</h2><span class="tiny-flower" aria-hidden="true"><i></i></span></div>
+        <div class="profile-grid">
+          <div class="profile-photo-wrap reveal"><img class="profile-photo" src="assets/profile.jpg" alt="プロフィール写真の仮画像。花の写真です。正式なポートレートに差し替えできます。" loading="lazy"><p class="profile-photo-note">※ 仮画像・プロフィール写真に差し替え可能</p></div>
+          <div class="profile-copy reveal"><div class="eyebrow">NICE TO MEET YOU</div>
+            <h3 class="profile-name">山本 まるり</h3><p class="profile-role">ウェルビーイングコンサルタント</p>
+            <p>食を整えることで、長年悩んでいた便秘・生理痛・気分の上げ下げが改善。</p>
+            <p>そして、以前より自分を好きになれて、家族とも穏やかに過ごせるようになりました。</p>
+            <p>「自分らしく、よく生きる」をサポートします。</p>
+            <div class="profile-sign">A little better, every day.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="details" id="price">
       <div class="wrap">
-        <div class="section-head reveal"><p class="section-kicker">Session details</p><h2 class="section-title">セッション詳細</h2><span class="tiny-flower" aria-hidden="true">✳</span></div>
+        <div class="section-head reveal"><p class="section-kicker">Session details</p><h2 class="section-title">セッション詳細</h2><span class="tiny-flower" aria-hidden="true"><i></i></span></div>
         <div class="details-box reveal">
           <p class="details-label">食から整える<br>ウェルビーイングセッション</p>
           <div class="price"><span class="yen">¥4,500</span><span class="tax">税込 / 1回45分</span></div>
