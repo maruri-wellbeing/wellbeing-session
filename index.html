@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f4">
+  <meta name="description" content="自分に合った食べ方を見つけて、毎日をもっと心地よく。食から整えるウェルビーイングセッション。オンライン（Zoom）45分・4,500円（税込）。">
+  <title>食から整えるウェルビーイングセッション｜毎日の食事から、自分をもっと心地よく。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- 写真9点は assets/*.jpg に分離済み。HTMLを触らず画像の差し替えができます。 -->
+  <style>
+    :root { --ink:#4d453e; --brown:#6e5b4a; --muted:#7f7972; --pink:#eedbd7; --softpink:#f9efec; --cream:#fbf8f4; --ivory:#fffdfa; --sage:#81917b; --darkgreen:#52654c; --line:#e6dfd8; --max:1140px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:'Noto Sans JP',sans-serif; font-weight:400; -webkit-font-smoothing:antialiased; }
+    body,button,a { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    img { display:block; max-width:100%; }
+    ::selection { background:#efd7d3; color:#493d38; }
+    .wrap { width:min(var(--max),calc(100% - 72px)); margin-inline:auto; }
+    .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+    .header { height:81px; width:100%; position:absolute; top:0; left:0; z-index:10; }
+    .header .wrap { height:100%; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { display:flex; flex-direction:column; gap:0; color:var(--brown); }
+    .brand strong { font-family:'Cormorant Garamond',serif; font-size:23px; letter-spacing:.045em; line-height:1; font-weight:600; }
+    .brand small { font-family:'DM Sans',sans-serif;font-size:8px;letter-spacing:.33em;line-height:2; padding-left:2px; }
+    .nav { display:flex; align-items:center; gap:33px; font-size:11px; letter-spacing:.04em; }
+    .nav>a:not(.nav-cta):hover { color:var(--darkgreen); }
+    .nav-cta { padding:12px 20px; border:1px solid #a99e91; border-radius:999px; transition:background .2s,color .2s,border-color .2s; white-space:nowrap; }
+    .nav-cta:hover { background:var(--brown); color:white; border-color:var(--brown); }
+    .hero { min-height:740px; display:flex; align-items:center; overflow:hidden; background:radial-gradient(circle at 94% 17%,#fffdf9 0%,transparent 37%),linear-gradient(120deg,#fbf7f0 0%,#fbf8f4 54%,#f7f0e9 100%); padding:146px 0 110px; position:relative; }
+    .hero:before { content:"";position:absolute;width:450px;height:450px;border:1px solid #eee4db;border-radius:50%;left:-305px;bottom:-195px;pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:55px; align-items:center; position:relative; }
+    .hero-copy { position:relative;z-index:2; }
+    .eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.24em; color:var(--sage);font-weight:700; }
+    .eyebrow:before { content:"";width:24px;height:1px;background:var(--sage); }
+    .hero h1 { font-family:'Noto Serif JP',serif; font-weight:500;letter-spacing:.065em;line-height:1.7;font-size:clamp(32px,3.55vw,49px);margin:30px 0 21px; }
+    .hero h1 span { display:inline-block; background:linear-gradient(transparent 77%,#edddd6 77%); }
+    .hero-service { font-family:'Noto Serif JP',serif;font-size:16px;letter-spacing:.12em;margin:0 0 28px; }
+    .hero-intro { font-size:13px;line-height:2.45;color:#6d675f;letter-spacing:.035em;margin:0 0 38px; }
+    .button { display:inline-flex;align-items:center;justify-content:center; gap:31px;padding:17px 27px;border-radius:99px;background:#65795e;color:white;font-size:13px;font-weight:500;letter-spacing:.045em;min-height:57px;box-shadow:0 10px 25px rgba(81,107,72,.13);transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-2px);background:#4d6647; }
+    .button svg { width:17px;height:17px; flex:0 0 auto; }
+    .button.light { background:#fffdfa;color:var(--darkgreen);box-shadow:none; }
+    .button.light:hover { background:#fff1ee; }
+    .hero-photo-wrap { position:relative;margin:0 0 0 3px;max-width:500px;justify-self:end;width:100%; }
+    .hero-photo-back { position:absolute;inset:20px -17px -16px 21px;background:#ebdbd4;border-radius:49% 49% 18px 18px;transform:rotate(3deg); }
+    .hero-photo { position:relative;aspect-ratio: 4/4.7; border-radius:49% 49% 18px 18px;overflow:hidden;box-shadow:0 15px 65px rgba(95,80,60,.09); }
+    .hero-photo img { width:100%;height:100%;object-fit:cover;object-position:center; }
+    .hero-flower { position:absolute; width:120px;right:-47px;bottom:-45px; transform:rotate(-15deg); filter:drop-shadow(0 6px 14px rgba(75,83,59,.09)); }
+    .hero-note { position:absolute;top:15%;right:-58px;writing-mode:vertical-rl;font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.16em;color:#a99887; }
+    .hero-stamp { position:absolute;left:-64px;bottom:58px; width:111px;height:111px;border-radius:50%;background:#fbf9f4;display:grid;place-items:center;transform:rotate(-11deg);box-shadow:0 5px 24px #a18d7a12; }
+    .hero-stamp span {font-family:'Cormorant Garamond',serif;text-align:center;font-style:italic;font-size:19px;line-height:1.05;color:var(--sage); }
+    .meta-strip { position:relative;z-index:2;background:#fffdf9;border-top:1px solid #e9e1d9;border-bottom:1px solid #e9e1d9; }
+    .meta-inner { display:grid;grid-template-columns:repeat(3,1fr); }
+    .meta-item { display:flex;gap:14px;justify-content:center;align-items:center;padding:22px 10px; }
+    .meta-item:not(:last-child) { border-right:1px solid #e9e1d9; }
+    .meta-icon { color:var(--sage);width:25px;height:25px;stroke-width:1.25; }
+    .meta-label { font-size:10px;letter-spacing:.07em;color:#989188; }
+    .meta-value { font-size:13px;color:var(--brown);font-weight:500;margin-top:4px; }
+    section:not(.hero) { position:relative; }
+    .section-head {text-align:center;margin-bottom:58px;}
+    .section-kicker {color:#a38379; font-family:'Cormorant Garamond',serif;font-size:23px; letter-spacing:.035em;font-weight:600;margin:0 0 12px; }
+    .section-title {font-family:'Noto Serif JP',serif;font-weight:500;font-size:clamp(25px,2.45vw,34px);letter-spacing:.055em;line-height:1.75;margin:0; }
+    .tiny-flower { display:block;font-size:20px;color:#c89e97;line-height:1;margin-top:19px; }
+    .intro { background:var(--ivory);padding:132px 0 140px; }
+    .intro-grid { display:grid;grid-template-columns:.93fr 1.07fr;gap:100px;align-items:center; }
+    .intro-visual {position:relative;min-height:525px;}
+    .intro-visual .pic1 {width:82%;height:435px;object-fit:cover;border-radius:185px 185px 8px 8px;}
+    .intro-visual .pic2 {width:48%;height:255px;object-fit:cover;position:absolute;right:-10px;bottom:0;border:9px solid var(--ivory);border-radius:135px 135px 8px 8px;box-shadow:0 5px 24px #7d6e5a10;}
+    .intro-visual:after {content:"simple & gentle";font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:#b59e90;position:absolute;left:7px;bottom:25px;transform:rotate(-8deg);}
+    .intro-copy h2 {font-family:'Noto Serif JP',serif;font-size:clamp(24px,2.2vw,32px);line-height:1.85;letter-spacing:.04em;font-weight:500;margin:22px 0 25px;}
+    .intro-copy h2 em {font-style:normal;color:#9c766c;}
+    .intro-copy p {font-size:13px;line-height:2.55;color:#706a63;letter-spacing:.025em; margin:0 0 20px;}
+    .concerns {background:#f7eae7;padding:130px 0 120px;overflow:hidden;}
+    .concerns:before,.concerns:after {content:"";display:block;width:350px;height:350px;border:1px solid rgba(198,155,150,.23);border-radius:50%;position:absolute;}
+    .concerns:before {left:-270px;top:-250px;}
+    .concerns:after {right:-260px;bottom:-250px;}
+    .concerns .section-head {margin-bottom:45px;}
+    .concerns-list {max-width:775px;margin:0 auto 33px;padding:14px 44px;background:rgba(255,255,255,.67);border-radius:8px;box-shadow:0 20px 60px rgba(142,87,80,.035);}
+    .concern {display:flex;align-items:center;gap:22px;padding:21px 2px;font-size:14px;line-height:1.85;letter-spacing:.015em;}
+    .concern+.concern {border-top:1px solid #e9dcd8;}
+    .check {color:#a87872;border:1px solid #cfaaa5;width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:13px;}
+    .concerns-bottom {text-align:center;font-family:'Noto Serif JP',serif;font-size:14px;line-height:2.2;color:#76645f;margin:37px auto 0;}
+    .philosophy {background:#fffdfa;padding:137px 0;}
+    .philosophy-grid {display:grid;grid-template-columns:1fr .94fr;gap:115px;align-items:center;}
+    .philosophy-copy h2 {font-family:'Noto Serif JP',serif;font-size:clamp(25px,2.5vw,34px);font-weight:500;line-height:1.85;letter-spacing:.03em;margin:25px 0 30px;}
+    .philosophy-copy p {line-height:2.6;font-size:13px;color:#716a63;margin:0 0 22px;}
+    .philosophy-quote {font-family:'Cormorant Garamond',serif;font-style:italic;font-size:29px;color:#a88a7e;margin-top:36px;}
+    .philosophy-visual {position:relative;}
+    .philosophy-visual img {width:100%;aspect-ratio: .92;object-fit:cover;border-radius:48% 48% 9px 9px; }
+    .philosophy-visual:after {content:"";position:absolute;inset:25px -23px -18px 25px;border:1px solid #d7c9bc;border-radius:48% 48% 9px 9px;z-index:-1;}
+    .process {padding:128px 0 140px;background:#f8f6f0;}
+    .process .section-head {margin-bottom:72px;}
+    .process-list {max-width:875px;margin:auto;}
+    .step {display:grid;grid-template-columns:107px 1fr 185px;gap:26px;align-items:center;padding:26px 6px;border-bottom:1px solid #e5ded6;}
+    .step:first-child {border-top:1px solid #e5ded6;}
+    .step-num {font-family:'Cormorant Garamond',serif;font-size:55px;font-weight:400;color:#b6a19a;line-height:1;}
+    .step-body h3 {font-family:'Noto Serif JP',serif;font-size:19px;line-height:1.8;font-weight:500;margin:0 0 9px;letter-spacing:.04em;}
+    .step-body p {font-size:12.5px;line-height:2.05;color:#7b736b;margin:0;}
+    .step-photo {width:185px;height:123px;object-fit:cover;border-radius:7px;}
+    .step-icon {display:flex;justify-content:center;align-items:center;width:185px;height:123px;background:#eee8df;border-radius:7px;}
+    .step-icon svg {width:44px;height:44px;stroke:#bba79c;stroke-width:1.1;fill:none;}
+    .process-note {max-width:700px;margin:46px auto 0;text-align:center;font-size:13px;line-height:2.3;color:#8a7970;}
+    .details {padding:136px 0 149px;background:#fffdfa;}
+    .details-box {max-width:910px;margin:auto;position:relative;background:#faf4ee;border:1px solid #e7ded2;border-radius:8px;padding:69px 95px;}
+    .details-box:before {content:"";position:absolute;top:-9px;left:-9px;right:9px;bottom:9px;border:1px solid #e0d2c5;border-radius:8px;pointer-events:none;}
+    .details-label {text-align:center;font-family:'Noto Serif JP',serif;font-size:19px;letter-spacing:.07em;margin:0 0 40px;line-height:1.8;}
+    .price {display:flex;align-items:baseline;justify-content:center;gap:12px;padding-bottom:33px;margin-bottom:36px;border-bottom:1px solid #e4d8ce;}
+    .price .yen {font-family:'Cormorant Garamond',serif;font-size:67px;line-height:1;color:#7c6759;}
+    .price .tax {font-size:12px;color:#8b7d75;}
+    .detail-columns {display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+    .detail-heading {font-size:13px;letter-spacing:.06em;font-weight:600;color:#66564d;margin:0 0 17px;}
+    .detail-text {font-size:13px;line-height:2.25;color:#756c65;margin:0;}
+    .disclaimer {font-size:11px;line-height:2;color:#8b8178;margin:29px 0 0;text-align:center;}
+    .contact {background:#e9d8d2;padding:121px 0 125px;text-align:center;overflow:hidden;}
+    .contact:before {content:"";position:absolute;width:540px;height:540px;border:1px solid #d7bfb9;border-radius:50%;left:-360px;top:-220px;opacity:.7;}
+    .contact:after {content:"";position:absolute;width:440px;height:440px;border:1px solid #d7bfb9;border-radius:50%;right:-290px;bottom:-250px;opacity:.7;}
+    .contact .wrap {position:relative;z-index:1;}
+    .contact h2 {font-family:'Noto Serif JP',serif;font-size:clamp(25px,2.5vw,34px);font-weight:500;letter-spacing:.04em;line-height:1.85;margin:20px 0 22px;}
+    .contact p {font-size:13px;line-height:2.4;color:#6f615e;margin:0 auto 31px;max-width:600px;}
+    .contact .button {min-width:320px;}
+    .contact-small {font-size:11px!important;line-height:2!important;margin-top:18px!important;}
+    .contact-love {font-family:'Noto Serif JP',serif;font-size:15px!important;line-height:2.1!important;letter-spacing:.05em;margin-top:57px!important;}
+    .footer {background:#fffdfa;padding:30px 0;}
+    .footer-inner {display:flex;align-items:center;justify-content:space-between;gap:20px;color:#9b9187;font-size:10px;}
+    .footer .brand strong {font-size:19px;}
+    .footer .brand small {font-size:7px;}
+    .footer-phrase {font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;letter-spacing:.04em;}
+    .mobile-cta {display:none;}
+    .js-reveal .reveal {opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease;}
+    .js-reveal .reveal.inview {opacity:1;transform:none;}
+    @media(max-width:1000px) { .hero-grid {gap:25px;} .intro-grid {gap:55px;} .philosophy-grid {gap:55px;} .hero-note {right:-35px;} .details-box {padding:60px 65px;} }
+    @media(max-width:760px) {
+      html {scroll-padding-top:35px;}
+      .wrap {width:calc(100% - 42px);}
+      .header {height:69px;}
+      .brand strong {font-size:20px;}
+      .brand small {font-size:7px;}
+      .nav {gap:0;}
+      .nav>a:not(.nav-cta) {display:none;}
+      .nav-cta {font-size:11px;padding:11px 15px;}
+      .hero {min-height:0;padding:114px 0 80px;}
+      .hero-grid {display:flex;flex-direction:column;gap:58px;}
+      .hero-copy {width:100%;}
+      .hero h1 {font-size:clamp(29px,7.3vw,40px);line-height:1.75;margin:25px 0 20px;}
+      .hero-service {font-size:14px;margin-bottom:17px;}
+      .hero-intro {font-size:12px;line-height:2.2;margin-bottom:28px;}
+      .hero-photo-wrap {width:min(79%,425px);max-width:425px;align-self:center;margin:0 auto;}
+      .hero-photo {aspect-ratio:1/1.15;}
+      .hero-note {right:-43px;font-size:15px;}
+      .hero-flower {width:92px;right:-32px;bottom:-32px;}
+      .hero-stamp {width:90px;height:90px;left:-35px;bottom:25px;}
+      .hero-stamp span {font-size:16px;}
+      .meta-inner {grid-template-columns:repeat(3,1fr);}
+      .meta-item {padding:17px 3px;gap:4px;flex-direction:column;text-align:center;}
+      .meta-icon {width:20px;height:20px;}
+      .meta-label {font-size:9px;}
+      .meta-value {font-size:11px;margin-top:3px;}
+      .intro,.concerns,.philosophy,.process,.details {padding:88px 0 94px;}
+      .section-head {margin-bottom:38px;}
+      .section-kicker {font-size:21px;}
+      .section-title {font-size:24px;}
+      .intro-grid {display:flex;flex-direction:column-reverse;gap:37px;}
+      .intro-copy {width:100%;}
+      .intro-copy h2 {font-size:25px;margin:14px 0 20px;}
+      .intro-copy p {font-size:12.5px;line-height:2.35;}
+      .intro-visual {min-height:360px;width:100%;max-width:440px;}
+      .intro-visual .pic1 {height:330px;width:77%;}
+      .intro-visual .pic2 {width:49%;height:185px;right:2px;bottom:0;border-width:7px;}
+      .intro-visual:after {font-size:23px;bottom:14px;}
+      .concerns-list {padding:8px 22px;}
+      .concern {font-size:12.5px;padding:18px 0;gap:12px;}
+      .check {width:24px;height:24px;flex-basis:24px;font-size:11px;}
+      .concerns-bottom {font-size:12.5px;}
+      .philosophy-grid {display:flex;flex-direction:column;gap:43px;}
+      .philosophy-copy h2 {font-size:25px;margin:17px 0 23px;}
+      .philosophy-copy p {font-size:12.5px;line-height:2.35;}
+      .philosophy-quote {font-size:26px;margin-top:24px;}
+      .philosophy-visual {width:82%;max-width:440px;margin-right:15px;}
+      .process .section-head {margin-bottom:39px;}
+      .step {grid-template-columns:54px 1fr;gap:10px 16px;padding:25px 0;}
+      .step-num {font-size:43px;align-self:start;margin-top:0;}
+      .step-body h3 {font-size:16px;}
+      .step-body p {font-size:12px;}
+      .step-photo,.step-icon {grid-column:2;width:100%;height:140px;margin-top:13px;object-fit:cover;}
+      .process-note {font-size:12px;}
+      .details-box {padding:48px 24px;}
+      .details-box:before {top:-5px;left:-5px;right:5px;bottom:5px;}
+      .details-label {font-size:16px;margin-bottom:27px;}
+      .price {margin-bottom:30px;padding-bottom:30px;}
+      .price .yen {font-size:58px;}
+      .detail-columns {grid-template-columns:1fr;gap:28px;}
+      .detail-heading {margin-bottom:8px;}
+      .detail-text {font-size:12.5px;}
+      .contact {padding:84px 0 105px;}
+      .contact h2 {font-size:26px;}
+      .contact p {font-size:12.5px;}
+      .contact .button {min-width:min(100%,310px);}
+      .contact-love {font-size:13px!important;margin-top:43px!important;}
+      .footer {padding:28px 0 105px;}
+      .footer-inner {gap:15px;flex-direction:column;text-align:center;}
+      .mobile-cta {display:flex;position:fixed;bottom:0;left:0;right:0;z-index:15;background:rgba(255,252,249,.94);backdrop-filter:blur(12px);padding:10px 17px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 18px rgba(66,58,54,.08);border-top:1px solid #eadfd7;}
+      .mobile-cta .button {width:100%;min-height:47px;padding:11px 20px;font-size:12px;}
+    }
+    @media(max-width:400px) {.wrap {width:calc(100% - 36px);} .hero h1 {font-size:29px;} .hero-photo-wrap {width:80%;} .intro-visual {min-height:320px;} .intro-visual .pic1 {height:300px;} .intro-visual .pic2 {height:170px;} .concerns-list {padding:8px 15px;} }
+    @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.button{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="トップに戻る"><strong>wellbeing.</strong><small>FOOD &amp; LIFE SESSION</small></a>
+      <nav class="nav" aria-label="ページ内ナビゲーション">
+        <a href="#about">セッションについて</a>
+        <a href="#flow">ご利用の流れ</a>
+        <a href="#price">料金・詳細</a>
+        <a class="nav-cta" href="https://lin.ee/gOsNpil" target="_blank" rel="noopener noreferrer">お問い合わせ ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">FOOD &amp; WELLBEING</div>
+          <h1>食べることから、<br><span>わたしを心地よく。</span></h1>
+          <p class="hero-service">食から整える<br class="mobile-only">ウェルビーイングセッション</p>
+          <p class="hero-intro">自分に合った食べ方を見つけて、<br>毎日をもっとごきげんに。<br>「いまの私」にちょうどいい食生活を<br>一緒に見つけていきませんか？</p>
+          <a class="button" href="https://lin.ee/gOsNpil" target="_blank" rel="noopener noreferrer">LINEで相談・お申し込み<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-back"></div>
+          <div class="hero-photo"><img src="assets/hero.jpg" alt="フルーツとグラノーラを添えた朝食のイメージ" fetchpriority="high"></div>
+          <div class="hero-stamp" aria-hidden="true"><span>a little<br>happier<br>everyday ♡</span></div>
+          <div class="hero-note" aria-hidden="true">Find your own balance</div>
+          <svg class="hero-flower" aria-hidden="true" viewBox="0 0 120 120" fill="none"><path d="M59 58c-6-12-9-34 3-39 11-4 15 15 12 32 11-11 28-19 35-10 8 11-6 25-23 29 14 3 24 17 17 26-9 10-27 1-36-12 2 16-7 31-18 27-14-6-10-25-1-37-16 9-32 3-30-9 2-14 26-16 41-7Z" fill="#fbf5e9" stroke="#e8cebe" stroke-width="1.5"/><path d="M63 68c-5-3-10-11-5-15 4-4 12-1 14 4 3 5-3 12-9 11Z" fill="#e4b5a2"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="meta-strip" aria-label="セッション概要">
+      <div class="wrap meta-inner">
+        <div class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="14" rx="2"/><path d="M8 21h8M12 18.5V21M9 9l6 3-6 3V9Z"/></svg><div><div class="meta-label">形式</div><div class="meta-value">オンライン・Zoom</div></div></div>
+        <div class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><div><div class="meta-label">時間</div><div class="meta-value">45分</div></div></div>
+        <div class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16v12H4zM4 10h16M7 4h10M8 14h8"/></svg><div><div class="meta-label">料金</div><div class="meta-value">4,500円（税込）</div></div></div>
+      </div>
+    </div>
+
+    <section class="intro" id="about">
+      <div class="wrap intro-grid">
+        <div class="intro-visual reveal"><img class="pic1" src="assets/about-main.jpg" loading="lazy" alt="野菜・雑穀・たんぱく質を組み合わせたバランスのよい食卓のイメージ"><img class="pic2" src="assets/about-small.jpg" loading="lazy" alt="花と温かいお茶のある穏やかな暮らしのイメージ"></div>
+        <div class="intro-copy reveal">
+          <div class="eyebrow">A GENTLE FIRST STEP</div>
+          <h2>食を整えて、<br>毎日をもっと<em>ごきげん</em>に。</h2>
+          <p>「健康のために食事を見直したい」<br>「自分に合った食べ方を知りたい」<br>「もっときれいに、元気に過ごしたい」</p>
+          <p>そう思っていても、何から始めたらいいかわからなかったり、ひとりではなかなか続かなかったり。</p>
+          <p>このセッションでは、普段の食事や生活、お悩みをお聞きしながら、今のあなたに合った食事の整え方を一緒に考えていきます。</p>
+          <p>毎日の食事から少しずつ、自分を整えていきませんか？</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="concerns" id="worries">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="section-kicker">Do you feel this way?</p><h2 class="section-title">こんなお悩み、ありませんか？</h2><span class="tiny-flower" aria-hidden="true">✳</span></div>
+        <div class="concerns-list reveal">
+          <div class="concern"><span class="check" aria-hidden="true">✓</span><span>食事を見直したいけれど、何から始めればいいかわからない</span></div>
+          <div class="concern"><span class="check" aria-hidden="true">✓</span><span>健康に関する情報が多すぎて、自分に合う方法がわからない</span></div>
+          <div class="concern"><span class="check" aria-hidden="true">✓</span><span>ダイエットを頑張っても、なかなか続かない</span></div>
+          <div class="concern"><span class="check" aria-hidden="true">✓</span><span>疲れやすさや、肌・体型などが気になる</span></div>
+          <div class="concern"><span class="check" aria-hidden="true">✓</span><span>誰かと一緒に食生活を見直したい</span></div>
+        </div>
+        <p class="concerns-bottom reveal">ひとつでも当てはまる方は、<br>ぜひ一度、お話ししましょう。<span aria-hidden="true">☺</span></p>
+      </div>
+    </section>
+
+    <section class="philosophy">
+      <div class="wrap philosophy-grid">
+        <div class="philosophy-copy reveal">
+          <div class="eyebrow">OUR PHILOSOPHY</div>
+          <h2>あなたに合った方法を、<br>一緒に見つける。</h2>
+          <p>大切なのは、完璧な食事を目指すことではありません。</p>
+          <p>今の食生活や生活リズムを大切にしながら、無理なく続けられる方法を一緒に考えていきます。</p>
+          <p>学び、実践、振り返りを繰り返しながら、自分に合った食べ方を少しずつ身につけていきましょう。</p>
+          <div class="philosophy-quote">Your pace, your wellbeing.</div>
+        </div>
+        <div class="philosophy-visual reveal"><img src="assets/philosophy.jpg" loading="lazy" alt="陽の光が差すテーブルに飾られた可憐な花とお茶"></div>
+      </div>
+    </section>
+
+    <section class="process" id="flow">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="section-kicker">How it works</p><h2 class="section-title">セッションは、こんな感じ。</h2><span class="tiny-flower" aria-hidden="true">✳</span></div>
+        <div class="process-list">
+          <article class="step reveal"><div class="step-num">01</div><div class="step-body"><h3>事前カウンセリングシートの記入</h3><p>Googleフォームで、普段の食事や生活、お悩みなどをお聞きします。</p></div><img class="step-photo" src="assets/step-01.jpg" loading="lazy" alt="ノートに書き込む手元と温かいお茶のイメージ"></article>
+          <article class="step reveal"><div class="step-num">02</div><div class="step-body"><h3>オンラインセッション</h3><p>Zoomでお話ししながら、現在の食生活や気になっていることを整理していきます。</p></div><img class="step-photo" src="assets/step-02.jpg" loading="lazy" alt="お茶を飲みながらノートに書き留める、オンライン相談のイメージ"></article>
+          <article class="step reveal"><div class="step-num">03</div><div class="step-body"><h3>自分に合った取り組みを決める</h3><p>次回までに取り組むことを一緒に決めます。お話しした内容や目標、意識したいことをシートにまとめてお渡しします。</p></div><img class="step-photo" src="assets/step-03.jpg" loading="lazy" alt="色とりどりの食材を取り入れた食事のイメージ"></article>
+          <article class="step reveal"><div class="step-num">04</div><div class="step-body"><h3>学びと実践のサポート</h3><p>お悩みに合わせて、栄養のミニ動画やレシピなどを必要に応じてお届けします。学んだことを日々の食事につなげていきましょう。</p></div><img class="step-photo" src="assets/step-04.jpg" loading="lazy" alt="果物やヨーグルトを取り入れた朝食のイメージ"></article>
+          <article class="step reveal"><div class="step-num">05</div><div class="step-body"><h3>振り返り・次のステップへ</h3><p>実際に取り組んでみてどうだったかを振り返り、必要に応じて次の目標を考えます。</p></div><img class="step-photo" src="assets/step-05.jpg" loading="lazy" alt="お花と温かいお茶のある穏やかな時間のイメージ"></article>
+        </div>
+        <p class="process-note reveal">一度で完璧を目指さず、<br>自分のペースで、少しずつ。<br>心地よい食生活を一緒につくっていきましょう。</p>
+      </div>
+    </section>
+
+    <section class="details" id="price">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="section-kicker">Session details</p><h2 class="section-title">セッション詳細</h2><span class="tiny-flower" aria-hidden="true">✳</span></div>
+        <div class="details-box reveal">
+          <p class="details-label">食から整える<br>ウェルビーイングセッション</p>
+          <div class="price"><span class="yen">¥4,500</span><span class="tax">税込 / 1回45分</span></div>
+          <div class="detail-columns">
+            <div><h3 class="detail-heading">SESSION</h3><p class="detail-text">形式：オンライン（Zoom）<br>時間：45分<br>料金：4,500円（税込）</p></div>
+            <div><h3 class="detail-heading">AVAILABLE HOURS</h3><p class="detail-text">平日｜9:30〜13:30<br>土日｜8:30〜16:30<br>上記時間内でご希望の日時をご相談ください。</p></div>
+          </div>
+          <p class="disclaimer">※医療行為や疾病の診断・治療を目的としたサービスではありません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap reveal">
+        <p class="section-kicker">Let's begin a gentle change</p>
+        <h2>いつもの食事から、<br>もっと心地よい毎日へ。</h2>
+        <p>セッションをご希望の方、ご質問のある方は、<br>公式LINEまたはInstagramのDMから<br>お気軽にお問い合わせください。</p>
+        <a class="button light" href="https://lin.ee/gOsNpil" target="_blank" rel="noopener noreferrer">公式LINEで問い合わせる<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="contact-small">ご希望の日時もお気軽にご相談ください。</p>
+        <p class="contact-love">食事を変えることが、毎日の自分を<br>もっと好きになるきっかけになりますように。<span aria-hidden="true">♡</span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top" aria-label="トップに戻る"><strong>wellbeing.</strong><small>FOOD &amp; LIFE SESSION</small></a><div class="footer-phrase">Small steps, a happier life.</div><div>© <span id="year">2026</span> Wellbeing Session</div></div></footer>
+  <div class="mobile-cta"><a class="button" href="https://lin.ee/gOsNpil" target="_blank" rel="noopener noreferrer">LINEで相談・お申し込み<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+      const observer=new IntersectionObserver((entries,obs)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');obs.unobserve(e.target)}})},{threshold:.09,rootMargin:'0px 0px -24px 0px'});
+      document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+    } else {document.querySelectorAll('.reveal').forEach(e=>e.classList.add('inview'))}
+  </script>
+</body>
+</html>
